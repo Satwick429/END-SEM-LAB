@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<body align="center">
+
+<h3>Image Upload & Preview</h3>
+
+<input type="file" id="f" accept="image/*"><br><br>
+
+<img id="p" width="200" height="200" style="display:none; border:2px solid">
+
+<button onclick="clr()">Remove</button>
+
+<script>
+const f = document.getElementById("f");
+const p = document.getElementById("p");
+
+// Load saved image
+if (localStorage.getItem("i")) {
+    p.src = localStorage.getItem("i");
+    p.style.display = "block";
+}
+
+f.onchange = () => {
+    const file = f.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = e => {
+        p.src = e.target.result;
+        p.style.display = "block";
+        localStorage.setItem("i", e.target.result);
+    };
+    reader.readAsDataURL(file);
+};
+
+function clr() {
+    p.style.display = "none";
+    localStorage.removeItem("i");
+}
+</script>
+
+</body>
+</html>
